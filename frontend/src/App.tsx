@@ -1,17 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { useAuth } from './auth/AuthContext';
 import { ProtectedRoute } from './auth/ProtectedRoute';
+import { Layout } from './components/Layout';
 import { AuthPage } from './pages/AuthPage';
-
-function Home() {
-  const { logout } = useAuth();
-  return (
-    <div style={{ padding: 24 }}>
-      <h1>Dashboard</h1>
-      <button onClick={logout}>Sair</button>
-    </div>
-  );
-}
+import { DashboardPage } from './pages/DashboardPage';
 
 export default function App() {
   return (
@@ -19,7 +10,9 @@ export default function App() {
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/register" element={<AuthPage mode="register" />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Home />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<DashboardPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
