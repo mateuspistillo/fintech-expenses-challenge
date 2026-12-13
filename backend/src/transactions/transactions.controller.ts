@@ -9,11 +9,17 @@ import { CreateTransactionDto } from './dto/create-transaction.dto';
 import { QueryTransactionsDto } from './dto/query-transactions.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 import { TransactionsService } from './transactions.service';
+import { DashboardQueryDto } from './dto/dashboard-query.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('transactions')
 export class TransactionsController {
   constructor(private readonly transactions: TransactionsService) {}
+
+  @Get('dashboard')
+  dashboard(@CurrentUser() user: JwtPayload, @Query() query: DashboardQueryDto) {
+    return this.transactions.getDashboard(user.sub, query);
+  }
 
   @Get()
   findAll(@CurrentUser() user: JwtPayload, @Query() query: QueryTransactionsDto) {
