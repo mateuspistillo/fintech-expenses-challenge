@@ -5,7 +5,7 @@ import { AllExceptionsFilter } from './common/all-exceptions.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.enableCors();
+  app.enableCors({ origin: process.env.FRONTEND_URL ?? true });
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true }),
   );
