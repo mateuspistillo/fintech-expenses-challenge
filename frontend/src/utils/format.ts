@@ -6,3 +6,8 @@ const currency = new Intl.NumberFormat('pt-BR', {
 export function formatCurrency(value: number): string {
   return currency.format(value);
 }
+
+export function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-');
+  return `${day}/${month}/${year}`;
+}
